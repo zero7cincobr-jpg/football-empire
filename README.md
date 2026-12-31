@@ -38,3 +38,6 @@ Próximas fases planejadas: Fase 2 partidas/temporada e táticas; Fase 3 carreir
 
 - **Fase 2 (commit 75b10d9): +367** ferramentas — Táticas 65, Partidas 31, Carreira 53, Transferências 35, Expansão 28, Economia 34, Base 24, Saúde 28, Dados avançados 27, Conquistas 31, Personalização 8 e Acessibilidade 3.
 - **Total real atual: 676 de 1400. Faltam 724.**
+
+- **Fase 3 (commit a028ec9): +288** ferramentas — Narrativa 36, Relacionamentos 22, Temporada 35, Treino avançado 50, Mercado avançado 27, Finanças avançadas 27, Mídia avançada 27, Tecnologia 17, Comunidade 22, Jurídico 11 e Organização 14.
+- **Total real atual: 964 de 1400. Faltam 436.**
