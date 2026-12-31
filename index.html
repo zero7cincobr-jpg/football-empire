@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Football Empire — MVP</title>
+<meta name="description" content="Football Empire: construa sua agência, represente atletas, negocie transferências e vire uma lenda do futebol.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#06130d;color:#eafff2}
+header{padding:22px 18px 10px;max-width:1100px;margin:auto}.brand{display:flex;gap:14px;align-items:center}.ball{font-size:42px}
+h1{margin:0;font-size:34px;letter-spacing:.5px}.sub{color:#9fd8b4;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat,.card{background:#0c2418;border:1px solid #1d4a32;border-radius:16px;padding:16px}.stat small{color:#9fd8b4;letter-spacing:1.5px}.stat b{display:block;font-size:24px;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:auto;padding:0 18px}main{max-width:1100px;margin:auto;padding:18px}
+button{background:#123524;color:#eafff2;border:1px solid #256b46;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}button:hover{background:#185134}
+button.on,button.primary{background:#19c86b;color:#04150b;border-color:#19c86b}button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.muted{color:#a9cbb5}.gold{color:#ffd166;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.log div{padding:8px 0;border-bottom:1px solid #173d28}
+input,select{background:#071a10;color:#eafff2;border:1px solid #256b46;border-radius:10px;padding:10px}.bar{height:10px;background:#123524;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#19c86b}
+footer{max-width:1100px;margin:auto;padding:0 18px 30px;color:#8fb89c;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="ball">⚽</div><div><h1>Football Empire</h1><div class="sub">Player Representation Group</div></div></div>
+<div class="stats">
+<div class="stat"><small>CAIXA</small><b id="cash">—</b></div>
+<div class="stat"><small>REPUTAÇÃO</small><b id="rep">—</b></div>
+<div class="stat"><small>DATA</small><b id="date">—</b></div>
+<div class="stat"><small>ATLETAS</small><b id="count">—</b></div>
+</div>
+<div class="row"><label>Nome da agência <input id="agency" maxlength="40"></label><button class="primary" onclick="advance()">Avançar mês ▶</button></div>
+</header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<footer>MVP jogável em um único arquivo. O progresso é salvo automaticamente neste navegador (localStorage). Clubes e atletas são fictícios.</footer>
+<script>
+const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const first=['Bruno','Miguel','Arthur','Pedro','Lucas','Rafael','Gabriel','Thiago','Enzo','Caio','Matheus','Vinícius','Rodrigo','Felipe','André','João','Marcos','Diego','Igor','Samuel'];
+const last=['Carvalho','Santos','Ribeiro','Henrique','Almeida','Costa','Ferreira','Oliveira','Martins','Rocha','Cardoso','Teixeira','Moreira','Barbosa','Freitas','Pinto','Cavalcante','Monteiro','Fernandes','Barros'];
+const clubs=['Aurora Imperial','Estrela do Norte','Juventude Atlântico','Real Metropolitano','União do Vale','Atlético Litoral','Grêmio Central','Sporting das Palmeiras'];
+const pos=['Goleiro','Zagueiro','Lateral','Volante','Meia','Ponta','Atacante'];
+const traits=['Ambicioso','Disciplinado','Familiar','Impaciente','Leal','Estrela','Trabalhador','Tímido'];
+const rnd=(a,b)=>Math.floor(a+Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+let seq=1;
+function player(){const age=rnd(16,32),ovr=rnd(48,78),pot=Math.min(95,ovr+rnd(0,age<23?18:6));const value=Math.round(Math.pow(ovr-35,2.35)*900*(age<24?1.25:age>29?.55:1));return{id:seq++,name:pick(first)+' '+pick(last),age,pos:pick(pos),club:pick(clubs),ovr,pot,value,salary:Math.round(value*.012/100)*100,trait:pick(traits),morale:rnd(55,90),contract:rnd(12,48)}}
+function fresh(){seq=1;return{agency:'Football Empire Agency',cash:180000,rep:8,month:1,year:1,players:[],market:Array.from({length:8},player),offers:[],scouts:0,office:1,marketing:0,log:['Sua agência abriu as portas. Aborde atletas no mercado para começar.'],tab:'home',over:false}}
+let S;try{S=JSON.parse(localStorage.getItem('football-empire'))||fresh()}catch(e){S=fresh()}
+seq=Math.max(1,...S.players.map(p=>p.id+1),...S.market.map(p=>p.id+1));
+function save(){localStorage.setItem('football-empire',JSON.stringify(S))}
+function log(t){S.log.unshift('Mês '+S.month+' · Ano '+S.year+' — '+t);S.log=S.log.slice(0,30)}
+function monthly(){const income=S.players.reduce((a,p)=>a+p.salary*.10,0);const cost=12000+S.scouts*9000+(S.office-1)*6000+S.marketing*4000;return{income:Math.round(income),cost,net:Math.round(income-cost)}}
+function card(p,btn){return `<div class="card"><div class="row"><b style="font-size:20px">${p.name}</b><span>OVR ${p.ovr}</span></div><p class="muted">${p.age} anos · ${p.pos} · ${p.club}<br>Valor estimado: ${fmt(p.value)} · Salário: ${fmt(p.salary)}/mês<br>Perfil: ${p.trait} · Moral: ${p.morale}% · Contrato: ${p.contract} meses<br>Potencial: ${S.scouts>0?p.pot:'??? (contrate um olheiro)'}</p><div class="bar"><i style="width:${p.ovr}%"></i></div><p>${btn}</p></div>`}
+function render(){
+ $('cash').textContent=fmt(S.cash);$('rep').textContent=S.rep+'/100';$('date').textContent='Mês '+S.month+' · Ano '+S.year;$('count').textContent=S.players.length;$('agency').value=S.agency;
+ const tabs=[['home','⌂ Visão geral'],['players','👥 Atletas'],['market','⇄ Mercado'],['scouts','◎ Olheiros'],['money','💰 Finanças']];
+ $('tabs').innerHTML=tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
+ const m=monthly();let h='';
+ if(S.over)h+=`<div class="card"><h2>🏁 Fim da jornada</h2><p>O caixa ficou negativo e a agência fechou. Reputação final: ${S.rep}/100.</p><button class="primary" onclick="reset()">Começar de novo</button></div>`;
+ if(S.tab==='home'){
+  h+=`<p class="gold">Sua agência</p><h2>${S.agency}</h2><div class="grid">
+  <div class="card"><h3>Resumo do mês</h3><p>Comissões: <b>${fmt(m.income)}</b><br>Custos: <b>${fmt(m.cost)}</b><br>Resultado previsto: <b>${fmt(m.net)}</b></p><button class="primary" onclick="advance()">Avançar mês ▶</button></div>
+  <div class="card"><h3>Objetivo</h3><p class="muted">Assine atletas, receba comissões, negocie transferências e leve a reputação a 100 sem quebrar o caixa.</p><div class="bar"><i style="width:${S.rep}%"></i></div></div>
+  <div class="card"><h3>Ofertas pendentes</h3><p>${S.offers.length?S.offers.length+' oferta(s) aguardando decisão na aba Atletas.':'Nenhuma oferta no momento.'}</p></div></div>
+  <h3>Diário da agência</h3><div class="card log">${S.log.map(x=>`<div>${x}</div>`).join('')}</div>`;
+ }
+ if(S.tab==='players'){
+  h+=`<p class="gold">Carteira</p><h2>Meus atletas (${S.players.length})</h2>`;
+  h+=S.offers.map((o,i)=>`<div class="card"><b>📩 Oferta por ${o.name}</b><p class="muted">${o.club} oferece ${fmt(o.fee)}. Sua comissão (10%): <b>${fmt(o.fee*.1)}</b>. Novo salário do atleta: ${fmt(o.salary)}/mês.</p><button class="primary" onclick="acceptOffer(${i})">Aceitar transferência</button> <button onclick="rejectOffer(${i})">Recusar</button></div>`).join('');
+  h+=S.players.length?`<div class="grid">${S.players.map(p=>card(p,`<button onclick="renegotiate(${p.id})">Renegociar salário</button> <button onclick="release(${p.id})">Liberar</button>`)).join('')}</div>`:'<div class="card">Nenhum atleta ainda. Vá ao Mercado e aborde seu primeiro cliente.</div>';
+ }
+ if(S.tab==='market'){
+  h+=`<p class="gold">Oportunidades de representação</p><h2>Mercado de atletas</h2><p class="muted">Uma proposta custa ${fmt(1000)} em prospecção. O atleta pode recusar — reputação e perfil pesam na decisão.</p><p><button onclick="refreshMarket()">🔎 Novas prospecções (${fmt(3000+S.scouts*-500>500?3000-S.scouts*500:500)})</button></p><div class="grid">${S.market.map(p=>card(p,`<button class="primary" onclick="approach(${p.id})">Abordar (${fmt(1000)})</button>`)).join('')}</div>`;
+ }
+ if(S.tab==='scouts'){
+  h+=`<p class="gold">Equipe</p><h2>Olheiros</h2><div class="grid"><div class="card"><h3>Olheiros contratados: ${S.scouts}</h3><p class="muted">Cada olheiro custa ${fmt(9000)}/mês, revela o potencial dos atletas e barateia novas prospecções.</p><button class="primary" onclick="hireScout()">Contratar olheiro (${fmt(15000)})</button> ${S.scouts?'<button onclick="fireScout()">Demitir um</button>':''}</div>
+  <div class="card"><h3>Relatório</h3><p class="muted">${S.scouts?'Seus olheiros já revelam o potencial no Mercado e na carteira.':'Sem olheiros, o potencial dos atletas fica oculto.'}</p></div></div>`;
+ }
+ if(S.tab==='money'){
+  h+=`<p class="gold">Gestão</p><h2>Finanças e estrutura</h2><div class="grid">
+  <div class="card"><h3>Fluxo mensal</h3><p>Comissões: ${fmt(m.income)}<br>Custos fixos e equipe: ${fmt(m.cost)}<br><b>Resultado: ${fmt(m.net)}</b></p></div>
+  <div class="card"><h3>Escritório nível ${S.office}</h3><p class="muted">Melhor estrutura aumenta a chance de fechar com atletas (+reputação ao subir de nível).</p><button onclick="upgrade('office')">Expandir (${fmt(40000*S.office)})</button></div>
+  <div class="card"><h3>Marketing nível ${S.marketing}</h3><p class="muted">Campanhas atraem ofertas e reputação ao longo dos meses.</p><button onclick="upgrade('marketing')">Investir (${fmt(25000*(S.marketing+1))})</button></div>
+  <div class="card"><h3>Save</h3><p class="muted">Progresso salvo automaticamente neste navegador.</p><button onclick="exportSave()">Exportar save</button> <button onclick="reset()">Reiniciar carreira</button></div></div>`;
+ }
+ $('app').innerHTML=h;save();
+}
+function go(t){S.tab=t;render()}
+$('agency').addEventListener('change',e=>{S.agency=e.target.value.trim()||S.agency;render()});
+function spend(v){if(S.cash<v){alert('Caixa insuficiente.');return false}S.cash-=v;return true}
+function approach(id){if(!spend(1000))return;const i=S.market.findIndex(p=>p.id===id),p=S.market[i];let chance=35+S.rep+(S.office-1)*5+(p.trait==='Familiar'||p.trait==='Leal'?10:p.trait==='Impaciente'||p.trait==='Estrela'?-12:0)-(p.ovr-55);chance=Math.max(5,Math.min(92,chance));
+ if(Math.random()*100<chance){S.market.splice(i,1);S.players.push(p);S.rep=Math.min(100,S.rep+2);log(p.name+' assinou com a agência! Comissão de 10% sobre o salário.')}else{p.morale=Math.max(10,p.morale-5);log(p.name+' recusou sua proposta.');}
+ render()}
+function refreshMarket(){const cost=Math.max(500,3000-S.scouts*500);if(!spend(cost))return;S.market=Array.from({length:8},player);log('Nova lista de prospecções chegou ao mercado.');render()}
+function hireScout(){if(!spend(15000))return;S.scouts++;log('Olheiro contratado. Potenciais revelados.');render()}
+function fireScout(){if(S.scouts>0)S.scouts--;render()}
+function upgrade(k){const cost=k==='office'?40000*S.office:25000*(S.marketing+1);if(!spend(cost))return;S[k]++;S.rep=Math.min(100,S.rep+3);log((k==='office'?'Escritório expandido':'Marketing reforçado')+' para o nível '+S[k]+'.');render()}
+function renegotiate(id){const p=S.players.find(x=>x.id===id);if(Math.random()<.55){p.salary=Math.round(p.salary*1.15);p.morale=Math.min(100,p.morale+8);log(p.name+' conseguiu aumento salarial.')}else{p.morale=Math.max(10,p.morale-10);log('O clube recusou aumento para '+p.name+'.')}render()}
+function release(id){const p=S.players.find(x=>x.id===id);S.players=S.players.filter(x=>x.id!==id);log(p.name+' deixou a agência.');render()}
+function acceptOffer(i){const o=S.offers.splice(i,1)[0],p=S.players.find(x=>x.id===o.playerId);if(p){p.club=o.club;p.salary=o.salary;p.value=Math.round(o.fee);p.morale=Math.min(100,p.morale+10)}S.cash+=Math.round(o.fee*.1);S.rep=Math.min(100,S.rep+4);log('Transferência fechada: '+o.name+' foi para '+o.club+'. Comissão de '+fmt(o.fee*.1)+'.');render()}
+function rejectOffer(i){const o=S.offers.splice(i,1)[0];log('Oferta de '+o.club+' por '+o.name+' recusada.');render()}
+function advance(){if(S.over)return;const m=monthly();S.cash+=m.net;S.month++;if(S.month>12){S.month=1;S.year++;S.players.concat(S.market).forEach(p=>p.age++);log('Feliz ano novo! Atletas envelheceram um ano.')}
+ S.players.forEach(p=>{p.contract--;p.morale=Math.max(10,Math.min(100,p.morale+rnd(-4,5)));if(p.age<27&&p.ovr<p.pot&&Math.random()<.35){p.ovr++;p.value=Math.round(p.value*1.06)}if(p.age>31&&Math.random()<.3)p.ovr=Math.max(40,p.ovr-1)});
+ const expired=S.players.filter(p=>p.contract<=0);expired.forEach(p=>log('Contrato de representação de '+p.name+' expirou.'));S.players=S.players.filter(p=>p.contract>0);
+ if(S.players.length&&Math.random()<.45+S.marketing*.08){const p=pick(S.players);if(!S.offers.some(o=>o.playerId===p.id)){const fee=Math.round(p.value*(0.8+Math.random()*.7));S.offers.push({playerId:p.id,name:p.name,club:pick(clubs.filter(c=>c!==p.club)),fee,salary:Math.round(p.salary*(1.1+Math.random()*.5))});log('Nova oferta por '+p.name+'! Veja na aba Atletas.')}}
+ const ev=Math.random();if(ev<.12){const v=rnd(5,20)*1000;S.cash+=v;log('Patrocinador local pagou '+fmt(v)+' à agência.')}else if(ev<.2){const v=rnd(3,12)*1000;S.cash-=v;log('Despesa inesperada de '+fmt(v)+'.')}else if(ev<.27&&S.marketing>0){S.rep=Math.min(100,S.rep+1);log('A campanha de marketing rendeu +1 de reputação.')}
+ if(Math.random()<.4)S.market[rnd(0,S.market.length-1)]=player();
+ log('Mês encerrado: comissões '+fmt(m.income)+', custos '+fmt(m.cost)+'.');
+ if(S.cash<0){S.over=true;log('Caixa negativo: a agência fechou as portas.')}
+ if(S.rep>=100)log('🏆 Reputação máxima! Você construiu um império do futebol.');
+ render()}
+function reset(){if(confirm('Reiniciar a carreira do zero?')){S=fresh();render()}}
+function exportSave(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='football-empire-save.json';a.click()}
+render();
+</script>
+</body>
+</html>
