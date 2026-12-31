@@ -18,3 +18,10 @@ https://zero7cincobr-jpg.github.io/football-empire/
 - Save automático no navegador (localStorage) e exportação do save
 
 Clubes e atletas são fictícios.
+
+## Clubes, escudos e atletas
+
+- Jogo gratuito, com aba **Clubes** e escudos em SVG nos cards e na visão geral.
+- Clubes e escudos são originais e fictícios, criados para o Football Empire.
+- Atletas têm aparência fictícia gerada por código (estilo IA), sem retratar pessoas reais.
+- Nomes e escudos oficiais de terceiros só devem ser usados com licença/autorização documentada do titular; o fato de o jogo ser gratuito, sozinho, não autoriza esse uso. A estrutura permite trocar pelos ativos licenciados quando houver autorização.
