@@ -25,3 +25,13 @@ Clubes e atletas são fictícios.
 - Clubes e escudos são originais e fictícios, criados para o Football Empire.
 - Atletas têm aparência fictícia gerada por código (estilo IA), sem retratar pessoas reais.
 - Nomes e escudos oficiais de terceiros só devem ser usados com licença/autorização documentada do titular; o fato de o jogo ser gratuito, sozinho, não autoriza esse uso. A estrutura permite trocar pelos ativos licenciados quando houver autorização.
+
+## Eva+Janu — 1400 funcionalidades em fases
+
+Contagem honesta (só entra o que é executável no jogo):
+
+- Base anterior enumerada: **24** funcionalidades.
+- **Fase 1 (commit a4e239b): +285** ferramentas executáveis na aba **Central Eva+Janu** — Mercado 58, Plantel 31, Desenvolvimento 34, Contratos 21, Finanças 22, Liga 16, Olheiros 24, Mídia 14, Agência 24, Dados 14, Interface 9 e Calendário 18. Inclui busca, favoritos, recentes, seleção de atleta do plantel/mercado e resultado imediato de cada ferramenta.
+- **Total real atual: 309 de 1400. Faltam 1091.**
+
+Próximas fases planejadas: Fase 2 partidas/temporada e táticas; Fase 3 carreira do atleta e narrativa; Fase 4 economia avançada e transferências; Fase 5 base, seleções e torneios; Fase 6 multiplayer/social e acessibilidade; Fase 7 polimento, testes e balanceamento — até fechar as 1400 sem inflar a contagem.
