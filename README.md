@@ -35,3 +35,6 @@ Contagem honesta (só entra o que é executável no jogo):
 - **Total real atual: 309 de 1400. Faltam 1091.**
 
 Próximas fases planejadas: Fase 2 partidas/temporada e táticas; Fase 3 carreira do atleta e narrativa; Fase 4 economia avançada e transferências; Fase 5 base, seleções e torneios; Fase 6 multiplayer/social e acessibilidade; Fase 7 polimento, testes e balanceamento — até fechar as 1400 sem inflar a contagem.
+
+- **Fase 2 (commit 75b10d9): +367** ferramentas — Táticas 65, Partidas 31, Carreira 53, Transferências 35, Expansão 28, Economia 34, Base 24, Saúde 28, Dados avançados 27, Conquistas 31, Personalização 8 e Acessibilidade 3.
+- **Total real atual: 676 de 1400. Faltam 724.**
